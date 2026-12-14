@@ -1,0 +1,197 @@
+{
+  "confirmAuthorizedInventory": false,
+  "categories": [
+    {
+      "slug": "",
+      "name": "",
+      "description": "",
+      "translations": {
+        "hi": {
+          "name": "",
+          "description": ""
+        },
+        "bn": {
+          "name": "",
+          "description": ""
+        },
+        "ta": {
+          "name": "",
+          "description": ""
+        },
+        "mr": {
+          "name": "",
+          "description": ""
+        },
+        "es": {
+          "name": "",
+          "description": ""
+        },
+        "fr": {
+          "name": "",
+          "description": ""
+        },
+        "de": {
+          "name": "",
+          "description": ""
+        },
+        "pt": {
+          "name": "",
+          "description": ""
+        },
+        "ar": {
+          "name": "",
+          "description": ""
+        },
+        "zh": {
+          "name": "",
+          "description": ""
+        },
+        "ja": {
+          "name": "",
+          "description": ""
+        }
+      }
+    }
+  ],
+  "products": [
+    {
+      "slug": "",
+      "categorySlug": "",
+      "name": "",
+      "description": "",
+      "featured": true,
+      "translations": {
+        "hi": {
+          "name": "",
+          "description": ""
+        },
+        "bn": {
+          "name": "",
+          "description": ""
+        },
+        "ta": {
+          "name": "",
+          "description": ""
+        },
+        "mr": {
+          "name": "",
+          "description": ""
+        },
+        "es": {
+          "name": "",
+          "description": ""
+        },
+        "fr": {
+          "name": "",
+          "description": ""
+        },
+        "de": {
+          "name": "",
+          "description": ""
+        },
+        "pt": {
+          "name": "",
+          "description": ""
+        },
+        "ar": {
+          "name": "",
+          "description": ""
+        },
+        "zh": {
+          "name": "",
+          "description": ""
+        },
+        "ja": {
+          "name": "",
+          "description": ""
+        }
+      },
+      "variants": [
+        {
+          "sku": "",
+          "label": "",
+          "pricePaise": null,
+          "stock": null,
+          "translations": {
+            "hi": {
+              "label": ""
+            },
+            "bn": {
+              "label": ""
+            },
+            "ta": {
+              "label": ""
+            },
+            "mr": {
+              "label": ""
+            },
+            "es": {
+              "label": ""
+            },
+            "fr": {
+              "label": ""
+            },
+            "de": {
+              "label": ""
+            },
+            "pt": {
+              "label": ""
+            },
+            "ar": {
+              "label": ""
+            },
+            "zh": {
+              "label": ""
+            },
+            "ja": {
+              "label": ""
+            }
+          }
+        }
+      ],
+      "images": [
+        {
+          "file": "",
+          "alt": "",
+          "source": "",
+          "rights": "",
+          "translations": {
+            "hi": {
+              "alt": ""
+            },
+            "bn": {
+              "alt": ""
+            },
+            "ta": {
+              "alt": ""
+            },
+            "mr": {
+              "alt": ""
+            },
+            "es": {
+              "alt": ""
+            },
+            "fr": {
+              "alt": ""
+            },
+            "de": {
+              "alt": ""
+            },
+            "pt": {
+              "alt": ""
+            },
+            "ar": {
+              "alt": ""
+            },
+            "zh": {
+              "alt": ""
+            },
+            "ja": {
+              "alt": ""
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

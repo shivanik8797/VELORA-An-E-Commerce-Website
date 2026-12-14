@@ -1,0 +1,74 @@
+[
+  {
+    "code": "en",
+    "name": "English",
+    "format": "en-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "hi",
+    "name": "हिन्दी",
+    "format": "hi-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "bn",
+    "name": "বাংলা",
+    "format": "bn-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "ta",
+    "name": "தமிழ்",
+    "format": "ta-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "mr",
+    "name": "मराठी",
+    "format": "mr-IN",
+    "dir": "ltr"
+  },
+  {
+    "code": "es",
+    "name": "Español",
+    "format": "es-ES",
+    "dir": "ltr"
+  },
+  {
+    "code": "fr",
+    "name": "Français",
+    "format": "fr-FR",
+    "dir": "ltr"
+  },
+  {
+    "code": "de",
+    "name": "Deutsch",
+    "format": "de-DE",
+    "dir": "ltr"
+  },
+  {
+    "code": "pt",
+    "name": "Português",
+    "format": "pt-BR",
+    "dir": "ltr"
+  },
+  {
+    "code": "ar",
+    "name": "العربية",
+    "format": "ar-SA",
+    "dir": "rtl"
+  },
+  {
+    "code": "zh",
+    "name": "简体中文",
+    "format": "zh-CN",
+    "dir": "ltr"
+  },
+  {
+    "code": "ja",
+    "name": "日本語",
+    "format": "ja-JP",
+    "dir": "ltr"
+  }
+]

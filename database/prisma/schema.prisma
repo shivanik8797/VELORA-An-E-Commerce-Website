@@ -1,0 +1,197 @@
+// Draft Prisma data model. Toolchain configuration and migrations must be added and validated during implementation.
+// Currency values are integer paise, not floating-point rupees.
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum Role {
+  USER
+  ADMIN
+}
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+enum OrderStatus {
+  PLACED
+  CONFIRMED
+  PACKED
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+enum PaymentMethod {
+  COD
+}
+enum PaymentStatus {
+  PENDING
+  PAID
+}
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  passwordHash String
+  role Role @default(USER)
+  addresses Address[]
+  cart Cart?
+  orders Order[]
+  wishlist WishlistItem[]
+  stockChanges InventoryMovement[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+model Address {
+  id String @id @default(cuid())
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recipient String
+  phone String
+  line1 String
+  line2 String?
+  city String
+  state String
+  postalCode String
+  country String @default("IN")
+  @@index([userId])
+}
+model Category {
+  id String @id @default(cuid())
+  name String
+  slug String @unique
+  description String?
+  products Product[]
+}
+model Product {
+  id String @id @default(cuid())
+  categoryId String
+  category Category @relation(fields: [categoryId], references: [id])
+  name String
+  slug String @unique
+  description String
+  status ProductStatus @default(DRAFT)
+  images ProductImage[]
+  variants ProductVariant[]
+  wishlist WishlistItem[]
+  featured Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([categoryId, status])
+}
+model ProductImage {
+  id String @id @default(cuid())
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url String
+  alt String
+  storageKey String? @unique
+  width Int?
+  height Int?
+  renditions Json?
+  source String?
+  rights String?
+  approvedAt DateTime?
+  variantId String?
+  variant ProductVariant? @relation(fields: [variantId], references: [id])
+  position Int @default(0)
+  @@index([productId, position])
+}
+model ProductVariant {
+  id String @id @default(cuid())
+  productId String
+  product Product @relation(fields: [productId], references: [id])
+  sku String @unique
+  label String
+  pricePaise Int
+  stock Int @default(0)
+  active Boolean @default(true)
+  cartItems CartItem[]
+  orderItems OrderItem[]
+  movements InventoryMovement[]
+  images ProductImage[]
+  @@index([productId])
+}
+model Cart {
+  id String @id @default(cuid())
+  userId String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items CartItem[]
+  updatedAt DateTime @updatedAt
+}
+model CartItem {
+  id String @id @default(cuid())
+  cartId String
+  cart Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  variantId String
+  variant ProductVariant @relation(fields: [variantId], references: [id])
+  quantity Int
+  @@unique([cartId, variantId])
+}
+model Order {
+  id String @id @default(cuid())
+  orderNumber String @unique
+  userId String
+  user User @relation(fields: [userId], references: [id])
+  idempotencyKey String
+  status OrderStatus @default(PLACED)
+  paymentMethod PaymentMethod @default(COD)
+  paymentStatus PaymentStatus @default(PENDING)
+  subtotalPaise Int
+  shippingPaise Int
+  taxPaise Int
+  totalPaise Int
+  shippingAddress Json
+  items OrderItem[]
+  events OrderEvent[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([userId, idempotencyKey])
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+}
+model OrderItem {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  variantId String
+  variant ProductVariant @relation(fields: [variantId], references: [id])
+  productName String
+  sku String
+  variantLabel String
+  unitPricePaise Int
+  quantity Int
+  @@index([orderId])
+}
+model OrderEvent {
+  id String @id @default(cuid())
+  orderId String
+  order Order @relation(fields: [orderId], references: [id])
+  status OrderStatus
+  note String?
+  createdAt DateTime @default(now())
+  @@index([orderId, createdAt])
+}
+model WishlistItem {
+  userId String
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  @@id([userId, productId])
+}
+model InventoryMovement {
+  id String @id @default(cuid())
+  variantId String
+  variant ProductVariant @relation(fields: [variantId], references: [id])
+  actorId String?
+  actor User? @relation(fields: [actorId], references: [id])
+  delta Int
+  reason String
+  reference String?
+  createdAt DateTime @default(now())
+  @@index([variantId, createdAt])
+}

@@ -1,0 +1,16 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {locales,complete,publishable,totals,fingerprint,transition,snapshots} from '../src/domain.js';
+const localized=(fields)=>Object.fromEntries(locales.map(l=>[l,Object.fromEntries(fields.map(k=>[k,l+' '+k]))]));
+const entity=(fields)=>({...Object.fromEntries(fields.map(k=>[k,k])),translations:localized(fields)});
+const product={...entity(['name','description']),status:'ACTIVE',category:entity(['name']),images:[{...entity(['alt']),source:'owner',rights:'permission',approvedAt:new Date()}],variants:[{...entity(['label']),active:true,pricePaise:200,stock:3}]};
+const items=[{variantId:'v',quantity:2,variant:{...product.variants[0],product}}];
+test('locale registry matches actual frontend',()=>{assert.deepEqual(locales,JSON.parse(fs.readFileSync(new URL('./frontend-languages.json',import.meta.url))).map(l=>l.code).filter(l=>l!=='en'))});
+test('publish accepts complete source and translations',()=>assert.doesNotThrow(()=>publishable(product,{initial:true})));
+test('missing language blocks publication',()=>{const p=structuredClone(product);delete p.translations.hi;assert.throws(()=>publishable(p),{code:'PRODUCT_TRANSLATIONS_REQUIRED'})});
+test('missing photography blocks publication',()=>assert.throws(()=>publishable({...product,images:[]}),{code:'APPROVED_PHOTOGRAPHY_REQUIRED'}));
+test('no stock blocks initial publish, not subsequent sales',()=>{const p={...product,variants:[{...product.variants[0],stock:0}]};assert.throws(()=>publishable(p,{initial:true}),{code:'STOCK_REQUIRED'});assert.doesNotThrow(()=>publishable(p))});
+test('checkout totals integer paise',()=>assert.deepEqual(totals(items,100,500),{subtotalPaise:400,shippingPaise:100,taxPaise:20,totalPaise:520}));
+test('checkout refuses insufficient or inactive inventory',()=>{assert.throws(()=>totals([{...items[0],quantity:4}]),{code:'STOCK_CHANGED'});assert.throws(()=>totals([{...items[0],variant:{...items[0].variant,product:{status:'ARCHIVED'}}}]),{code:'STOCK_CHANGED'})});
+test('checkout rejects empty cart',()=>assert.throws(()=>totals([]),{code:'CART_EMPTY'}));
+test('quote changes when address, price or cart changes',()=>{const t=totals(items);const a=fingerprint(items,{city:'A'},t);assert.notEqual(a,fingerprint(items,{city:'B'},t));assert.notEqual(a,fingerprint([{...items[0],quantity:1}],{city:'A'},t));assert.notEqual(a,fingerprint([{...items[0],variant:{...items[0].variant,pricePaise:201}}],{city:'A'},t))});
+test('order state machine rejects invalid transitions',()=>{assert.equal(transition('PLACED','CONFIRMED'),true);assert.equal(transition('PACKED','CANCELLED'),true);assert.equal(transition('SHIPPED','CANCELLED'),false);assert.equal(transition('PLACED','DELIVERED'),false);assert.equal(transition('DELIVERED','PLACED'),false)});
+test('order items snapshot all translations',()=>{const out=snapshots(items[0].variant);assert.equal(Object.keys(out).length,11);assert.equal(out.hi.productName,'hi name');assert.equal(out.ja.variantLabel,'ja label')});

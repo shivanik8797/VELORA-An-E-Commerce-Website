@@ -1,0 +1,10 @@
+ALTER TYPE "Role" ADD VALUE 'SELLER';
+CREATE TYPE "SellerStatus" AS ENUM ('PENDING','APPROVED','REJECTED');
+CREATE TABLE "SellerProfile" ("userId" TEXT PRIMARY KEY, "storeName" TEXT NOT NULL, "description" TEXT NOT NULL, "status" "SellerStatus" NOT NULL DEFAULT 'PENDING', "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP, CONSTRAINT "SellerProfile_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE RESTRICT ON UPDATE CASCADE);
+ALTER TABLE "Product" ADD COLUMN "sellerId" TEXT, ADD COLUMN "submittedAt" TIMESTAMP(3);
+ALTER TABLE "Product" ADD CONSTRAINT "Product_sellerId_fkey" FOREIGN KEY ("sellerId") REFERENCES "SellerProfile"("userId") ON DELETE SET NULL ON UPDATE CASCADE;
+CREATE INDEX "Product_sellerId_status_idx" ON "Product"("sellerId","status");
+ALTER TABLE "OrderItem" ADD COLUMN "sellerId" TEXT;
+CREATE TABLE "Fulfillment" ("id" TEXT PRIMARY KEY, "orderId" TEXT NOT NULL, "sellerId" TEXT, "sellerKey" TEXT NOT NULL, "storeName" TEXT, "status" "OrderStatus" NOT NULL DEFAULT 'PLACED', "subtotalPaise" INTEGER NOT NULL, "commissionPaise" INTEGER NOT NULL, "updatedAt" TIMESTAMP(3) NOT NULL, CONSTRAINT "Fulfillment_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE RESTRICT ON UPDATE CASCADE, CONSTRAINT "Fulfillment_sellerId_fkey" FOREIGN KEY ("sellerId") REFERENCES "SellerProfile"("userId") ON DELETE SET NULL ON UPDATE CASCADE);
+CREATE UNIQUE INDEX "Fulfillment_orderId_sellerKey_key" ON "Fulfillment"("orderId","sellerKey");
+CREATE INDEX "Fulfillment_sellerId_idx" ON "Fulfillment"("sellerId");

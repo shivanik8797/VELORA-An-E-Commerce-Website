@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {acceptVerdict,verifyPhoto} from '../src/verifyCatalog.js';
+const product={name:'Shirt',description:'Cotton shirt',category:{name:'Clothing'},variants:[],images:[]};const photo={alt:'Shirt'};
+const mock=verdict=>async()=>({ok:true,json:async()=>({candidates:[{content:{parts:[{text:JSON.stringify(verdict)}]}}]})});
+test('mismatch and uncertainty are rejected',()=>{for(const v of [{match:false,confidence:.99},{match:true,confidence:.4},{match:true,confidence:2},{match:'true',confidence:1}])assert.throws(()=>acceptVerdict(v),{code:'CATALOG_MISMATCH'});assert.doesNotThrow(()=>acceptVerdict({match:true,confidence:.95}))});
+test('missing key fails closed',async()=>assert.rejects(verifyPhoto(product,photo,Buffer.from('test'),{key:'',model:'test'}),{code:'CATALOG_VERIFICATION_UNAVAILABLE'}));
+test('provider mismatch blocks publication',async()=>assert.rejects(verifyPhoto(product,photo,Buffer.from('test'),{key:'test',model:'test',fetcher:mock({match:false,confidence:.99})}),{code:'CATALOG_MISMATCH'}));
+test('provider success and failure handled',async()=>{await verifyPhoto(product,photo,Buffer.from('test'),{key:'test',model:'test',fetcher:mock({match:true,confidence:.98})});await assert.rejects(verifyPhoto(product,photo,Buffer.from('test'),{key:'test',model:'test',fetcher:async()=>({ok:false})}),{code:'CATALOG_VERIFICATION_UNAVAILABLE'})});
