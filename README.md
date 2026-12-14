@@ -1,5 +1,11 @@
 # VELORA — E-Commerce Web Application
+## 🌐 Live Demo
 
+[🚀 Visit VELORA Live Website](https://velora-an-e-commerce-website.vercel.app)
+
+## 🔗 GitHub Repository
+
+[View Source Code](https://github.com/shivanik8797/VELORA-An-E-Commerce-Website)
 A full-stack multilingual multi-vendor shopping platform using React, Express and PostgreSQL, with 12 language dictionaries, localized branding, light/dark theme, browser voice search, verified product catalog and COD order tracking, independent seller accounts, seller approvals, product ownership and seller-specific fulfillment. No demo inventory or fake sales data.
 
 ## Structure
